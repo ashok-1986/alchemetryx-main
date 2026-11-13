@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { CircleExpandButton } from "@/components/ui/circle-expand-button";
 
 export const metadata: Metadata = {
-  title: "Where's your week going? · Alchemetryx",
+  title: "Where's your week going?",
   description: "Nine questions, four minutes. Find out which of three things is costing your business the most time, and what to do about it.",
   openGraph: {
     title: "Where's your week going? · Alchemetryx",

@@ -4,7 +4,7 @@ import { SectionFullBleed } from "@/components/sections/section-full-bleed";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Terms of Service · Alchemetryx",
+  title: "Terms of Service",
   description:
     "Standard terms of service governing software development, system rebuild, and consulting engagements by Alchemetryx Ltd.",
   alternates: {

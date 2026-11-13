@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CARE_ROTA } from "@/content/case-studies";
 
 export const metadata: Metadata = {
-  title: `${CARE_ROTA.title.split(".")[0]} · Alchemetryx`,
+  title: "Care home rota: spreadsheet to system",
   description: CARE_ROTA.standfirst,
   alternates: {
     canonical: "/proof/care-rota",

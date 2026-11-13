@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { FITOSYS } from "@/content/case-studies";
 
 export const metadata: Metadata = {
-  title: `${FITOSYS.title.split(".")[0]} · Alchemetryx`,
-  description: FITOSYS.standfirst,
+  title: "Fitness coach admin, automated",
+  description:
+    "Fitosys automates check-ins and renewal chasing for independent coaches in India, and takes no commission on what a coach earns.",
   alternates: {
     canonical: "/proof/fitosys",
   },

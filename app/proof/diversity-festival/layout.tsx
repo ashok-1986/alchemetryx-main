@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { DIVERSITY_FESTIVAL } from "@/content/case-studies";
 
 export const metadata: Metadata = {
-  title: `${DIVERSITY_FESTIVAL.title.split(".")[0]} · Alchemetryx`,
-  description: DIVERSITY_FESTIVAL.standfirst,
+  title: "Festival stallholder sign-up system",
+  description:
+    "Stallholder applications land in one place and are acknowledged straight away, so no enquiry slips through the festival team.",
   alternates: {
     canonical: "/proof/diversity-festival",
   },

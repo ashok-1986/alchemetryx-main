@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { MEET_PRERNA } from "@/content/case-studies";
 
 export const metadata: Metadata = {
-  title: `${MEET_PRERNA.title.split(".")[0]} · Alchemetryx`,
-  description: MEET_PRERNA.standfirst,
+  title: "Tattoo artist online booking system",
+  description:
+    "A tattoo artist's first online booking system. Manual scheduling replaced by an automated client intake pipeline.",
   alternates: {
     canonical: "/proof/meet-prerna",
   },

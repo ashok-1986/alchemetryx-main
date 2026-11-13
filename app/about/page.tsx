@@ -5,7 +5,7 @@ import { SectionFullBleed } from "@/components/sections/section-full-bleed";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
-  title: "About · Alchemetryx",
+  title: "About",
   description:
     "We rebuild fragmented business tools into systems that run on their own, removing manual data entry and bottlenecked decisions.",
   alternates: {

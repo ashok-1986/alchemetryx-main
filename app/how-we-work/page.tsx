@@ -7,21 +7,21 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: { absolute: "How we work · Alchemetryx" },
   description:
-    "How we take one process off your plate and make it run on its own. The full method, step by step. We work inside your systems, ship a working thing, and stay to prove it worked.",
+    "How we take one process off your plate and make it run on its own. We work inside your systems, ship a working build, and prove it worked.",
   alternates: {
     canonical: "/how-we-work",
   },
   openGraph: {
     title: "How we work · Alchemetryx",
     description:
-      "How we take one process off your plate and make it run on its own. The full method, step by step. We work inside your systems, ship a working thing, and stay to prove it worked.",
+      "How we take one process off your plate and make it run on its own. We work inside your systems, ship a working build, and prove it worked.",
     images: [{ url: "/og/how-we-work.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "How we work · Alchemetryx",
     description:
-      "How we take one process off your plate and make it run on its own. The full method, step by step. We work inside your systems, ship a working thing, and stay to prove it worked.",
+      "How we take one process off your plate and make it run on its own. We work inside your systems, ship a working build, and prove it worked.",
     images: ["/og/how-we-work.png"],
   },
 };
@@ -246,6 +246,12 @@ export default function HowWeWorkPage() {
                   className="inline-flex items-center text-lg md:text-xl font-normal text-[var(--color-ink)] hover:text-[var(--color-gold-deep)] underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-[var(--color-gold)] focus-visible:outline-offset-2 rounded-sm"
                 >
                   See our case studies
+                </Link>
+                <Link
+                  href="/compare"
+                  className="inline-flex items-center text-base md:text-lg font-normal text-[var(--color-ink)] hover:text-[var(--color-gold-deep)] underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-[var(--color-gold)] focus-visible:outline-offset-2 rounded-sm"
+                >
+                  How we compare to agencies and Zapier consultants
                 </Link>
               </div>
             </div>

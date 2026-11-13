@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { CircleExpandButton } from "@/components/ui/circle-expand-button";
 
 export const metadata: Metadata = {
-  title: "Not bought AI yet? · Alchemetryx",
+  title: "Not bought AI yet?",
   description:
     "You have not bought any AI or automation tool yet. That might be the right call. Here is how to think about when to start.",
   alternates: {

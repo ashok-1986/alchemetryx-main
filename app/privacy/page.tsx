@@ -4,7 +4,7 @@ import { SectionFullBleed } from "@/components/sections/section-full-bleed";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Alchemetryx",
+  title: "Privacy Policy",
   description:
     "How Alchemetryx Ltd collects, uses, stores, and protects personal data under UK GDPR and the Data Protection Act 2018.",
   alternates: {

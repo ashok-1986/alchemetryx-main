@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SectionFullBleed } from "@/components/sections/section-full-bleed";
 
 export const metadata: Metadata = {
-  title: "Equality and Diversity Policy | Alchemetryx Consulting",
+  title: "Equality and Diversity Policy",
   description:
     "Alchemetryx Consulting's commitment to equality, fairness and diversity in how we work with our team, associates and clients.",
   alternates: {

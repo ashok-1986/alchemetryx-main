@@ -59,6 +59,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/compare" className="hover:text-[var(--color-gold)] transition-colors">
+                  How We Compare
+                </Link>
+              </li>
+              <li>
                 <Link href="/book" className="hover:text-[var(--color-gold)] transition-colors">
                   Book Call
                 </Link>

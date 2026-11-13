@@ -6,7 +6,7 @@ import { CircleExpandButton } from "@/components/ui/circle-expand-button";
 import { COMPANY } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Already bought AI? · Alchemetryx",
+  title: "Already bought AI?",
   description:
     "You bought the tools. Nobody checked what they changed. We look at what you already pay for and whether it is actually running anything.",
   alternates: {

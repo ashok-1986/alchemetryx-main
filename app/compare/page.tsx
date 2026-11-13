@@ -5,9 +5,9 @@ import { SectionFullBleed } from "@/components/sections/section-full-bleed";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alchemetryx vs. Traditional Agencies and Zapier Consultants · Alchemetryx" },
+  title: { absolute: "Alchemetryx vs Agencies and Zapier Consultants" },
   description:
-    "How Alchemetryx compares to traditional digital agencies, Zapier consultants, and no-code automation freelancers for UK owner-led SMEs who need one process fixed properly.",
+    "How Alchemetryx compares to digital agencies and Zapier consultants for UK owner-led SMEs who need one process fixed properly.",
   alternates: {
     canonical: "/compare",
   },

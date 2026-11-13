@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { PUBLISHED_CASE_STUDIES } from "@/content/case-studies";
 
 export const metadata: Metadata = {
-  title: "Proof · Alchemetryx",
+  title: "Proof",
   description:
     "Real systems we've built: care home staffing, coaching automation, client intake, and consultation booking pipelines.",
   alternates: {
@@ -40,9 +40,9 @@ export default function ProofPage() {
         <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-gold-deep)] mb-6">
           PROOF
         </p>
-        <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)] font-light leading-[1.08] tracking-[-0.035em] max-w-[28ch] sm:max-w-[35ch] lg:max-w-[42ch] text-[var(--color-ink)]">
+        <h1 className="text-[clamp(2.25rem,4.5vw,3.75rem)] font-light leading-[1.08] tracking-[-0.035em] max-w-[28ch] sm:max-w-[35ch] lg:max-w-[42ch] text-[var(--color-ink)]">
           What we've actually built.
-        </h2>
+        </h1>
         <p className="mt-6 max-w-[60ch] text-lg md:text-xl font-normal leading-relaxed text-[var(--color-ink)]">
           Every case here is a real system, either delivered for a client or built and run by us.
         </p>
