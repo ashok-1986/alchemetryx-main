@@ -76,6 +76,11 @@
   --border: #B89A2F;
 }
 
+/* Keeps the page from shifting sideways when the menu locks scroll */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Base resets & typography discipline */
 body {
   background-color: var(--background);
