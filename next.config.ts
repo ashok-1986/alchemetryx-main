@@ -7,6 +7,32 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "gsap", "@gsap/react", "@radix-ui/react-accordion", "@radix-ui/react-dialog"],
   },
+  async rewrites() {
+    return {
+      // Agents asking for Markdown get the homepage's Markdown form; browsers never send text/markdown.
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
+          destination: "/index.md",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [
+          { key: "Link", value: '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"' },
+          // The same URL returns HTML or Markdown depending on Accept, so caches must key on it.
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

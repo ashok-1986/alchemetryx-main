@@ -83,6 +83,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <a href={`mailto:${COMPANY.email}`} className="hover:text-[var(--color-gold)] transition-colors">
+                  Contact
+                </a>
+              </li>
+              <li>
                 <Link href="/proof/care-rota" className="hover:text-[var(--color-gold)] transition-colors">
                   CareRota
                 </Link>
