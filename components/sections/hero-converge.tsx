@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { DUR, EASE, STAGGER } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP);
@@ -22,62 +21,37 @@ const INPUTS = [
 ];
 const OUTPUT = `M${MERGE_X},300 H${FAR_RIGHT}`;
 
+// Wording carried over from the approved system diagram this replaced.
+const LEFT_X = 160;
+const RIGHT_X = 820;
 const INPUT_LABELS = [
-  { t: "Spreadsheets", y: 124 },
-  { t: "Chasing", y: 284 },
-  { t: "In one person's head", y: 444 },
+  { t: "Spreadsheets", s: "Five tabs, ninety columns", y: 140 },
+  { t: "Chasing", s: "Invoices, updates, people", y: 300 },
+  { t: "In one person's head", s: "Only they know the order", y: 460 },
 ];
-const OUTPUT_LABEL = { t: "Runs on its own", x: 820, y: 284 };
+const OUTPUT_LABEL = { t: "Runs on its own", s: "Nobody has to remember", y: 300 };
 
 /**
  * Three separate lines run into one circle and leave as one line: the job held together by
  * spreadsheets, chasing and one person's memory, rebuilt into a system that runs on its own.
- * The HTML resting state is the finished drawing; GSAP only animates towards it.
+ * The intro is CSS (globals.css, .hero-converge-*) so it starts on first paint instead of
+ * replaying after hydration; GSAP only runs the looping pulses.
  */
 export function HeroConverge({ className }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const root = rootRef.current;
-      const svg = root?.querySelector("svg");
-      const clip = root?.querySelector("[data-clip]");
-      const ring = root?.querySelector<SVGCircleElement>("[data-ring]");
-      if (!root || !svg || !clip || !ring) return;
-
       const mm = gsap.matchMedia();
       // Motion spec §5: below 768px the drawing stays static.
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        // Sweep only across the part of the drawing that is on screen: map the wrapper's edges into SVG units.
-        const box = root.getBoundingClientRect();
-        const toSvg = svg.getScreenCTM()?.inverse();
-        if (!toSvg) return;
-        const left = new DOMPoint(box.left, box.top).matrixTransform(toSvg).x;
-        const right = new DOMPoint(box.right, box.top).matrixTransform(toSvg).x;
-        const ringLength = 2 * Math.PI * HUB.r;
-
-        gsap
-          .timeline()
-          .fromTo(clip, { attr: { x: left, width: 0 } }, { attr: { width: MERGE_X - left }, duration: DUR.slow, ease: EASE.inOut })
-          .fromTo(
-            ring,
-            { strokeDasharray: ringLength, strokeDashoffset: ringLength },
-            { strokeDashoffset: 0, duration: DUR.base, ease: EASE.out },
-            0.3,
-          )
-          .from("[data-mark]", { opacity: 0, scale: 0.95, svgOrigin: `${HUB.x} ${HUB.y}`, duration: DUR.fast, ease: EASE.out }, 0.7)
-          .to(clip, { attr: { width: right - left }, duration: DUR.base, ease: EASE.out }, 0.8)
-          .from("[data-label]", { opacity: 0, duration: DUR.fast, ease: EASE.out, stagger: STAGGER.tight }, 0.9)
-          // Back to the full clip so a later resize never cuts the lines short.
-          .set(clip, { attr: { x: FAR_LEFT, width: FAR_RIGHT - FAR_LEFT } });
-
         // Brief 11.7: a gold pulse along each route, left to right through the hub, one pass every 4s.
-        root.querySelectorAll<SVGPathElement>("[data-pulse]").forEach((path, i) => {
+        rootRef.current?.querySelectorAll<SVGPathElement>("[data-pulse]").forEach((path, i) => {
           const length = path.getTotalLength();
           gsap.fromTo(
             path,
             { strokeDasharray: `140 ${length}`, strokeDashoffset: 140 },
-            { strokeDashoffset: -length, duration: 2.4, ease: "none", repeat: -1, repeatDelay: 1.6, delay: 1.6 + i * 0.15 },
+            { strokeDashoffset: -length, duration: 2.4, ease: "none", repeat: -1, repeatDelay: 1.6, delay: 2.2 + i * 0.15 },
           );
         });
       });
@@ -92,20 +66,12 @@ export function HeroConverge({ className }: { className?: string }) {
       aria-label="How the work changes: Three things that make the owner the bottleneck (spreadsheets, chasing, and knowledge held in their head) pass through one rebuilt system and come out as one place, live numbers, and a job that runs without them."
       className={cn("relative overflow-hidden select-none", className)}
     >
-      <svg viewBox="0 0 1200 600" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-        <defs>
-          <clipPath id="hero-converge-clip">
-            <rect data-clip x={FAR_LEFT} y="0" width={FAR_RIGHT - FAR_LEFT} height="600" />
-          </clipPath>
-        </defs>
-
-        <g
-          clipPath="url(#hero-converge-clip)"
-          fill="none"
-          strokeWidth="1.5"
-          vectorEffect="non-scaling-stroke"
-          className="stroke-[var(--color-gold)]"
-        >
+      <svg
+        viewBox="0 0 1200 600"
+        className="hero-converge-draw absolute inset-0 h-full w-full overflow-visible"
+        aria-hidden="true"
+      >
+        <g fill="none" strokeWidth="1.5" vectorEffect="non-scaling-stroke" className="stroke-[var(--color-gold)]">
           <g strokeOpacity="0.55">
             {INPUTS.map((d) => (
               <path key={d} d={d} vectorEffect="non-scaling-stroke" />
@@ -120,34 +86,40 @@ export function HeroConverge({ className }: { className?: string }) {
           </g>
         </g>
 
-        <circle
-          data-ring
-          cx={HUB.x}
-          cy={HUB.y}
-          r={HUB.r}
-          fill="none"
-          strokeWidth="1.5"
-          strokeOpacity="0.55"
-          vectorEffect="non-scaling-stroke"
-          className="stroke-[var(--color-gold)]"
-        />
-
-        <g data-mark>
+        <g className="hero-converge-hub">
+          <circle
+            cx={HUB.x}
+            cy={HUB.y}
+            r={HUB.r}
+            fill="none"
+            strokeWidth="1.5"
+            strokeOpacity="0.55"
+            vectorEffect="non-scaling-stroke"
+            className="stroke-[var(--color-gold)]"
+          />
           {/* Sapphire disc masks the line behind the mark */}
           <circle cx={HUB.x} cy={HUB.y} r="54" className="fill-[var(--color-sapphire)]" />
           <image href="/brand/alchemetryx-mark.png" x={HUB.x - 36} y={HUB.y - 36} width="72" height="72" />
         </g>
 
         {/* Labels are too small to read on phones; the role="img" label carries the meaning there. */}
-        <g className="hidden md:block fill-[var(--color-slate)]" fontSize="20" fontWeight="300">
-          {INPUT_LABELS.map((label) => (
-            <text key={label.t} data-label x="240" y={label.y}>
-              {label.t}
-            </text>
-          ))}
-          <text data-label x={OUTPUT_LABEL.x} y={OUTPUT_LABEL.y}>
-            {OUTPUT_LABEL.t}
+        <g className="hero-converge-labels hidden md:block" fontWeight="300">
+          <text x={LEFT_X} y="56" fontSize="20" letterSpacing="0.2em" className="fill-[var(--color-slate)]">
+            RIGHT NOW
           </text>
+          <text x={RIGHT_X} y="56" fontSize="20" letterSpacing="0.2em" className="fill-[var(--color-gold)]">
+            AFTER
+          </text>
+          {[...INPUT_LABELS.map((l) => ({ ...l, x: LEFT_X })), { ...OUTPUT_LABEL, x: RIGHT_X }].map((l) => (
+            <g key={l.t}>
+              <text x={l.x} y={l.y - 16} fontSize="28" className="fill-[var(--color-pearl)]">
+                {l.t}
+              </text>
+              <text x={l.x} y={l.y + 34} fontSize="22" className="fill-[var(--color-slate)]">
+                {l.s}
+              </text>
+            </g>
+          ))}
         </g>
       </svg>
     </div>

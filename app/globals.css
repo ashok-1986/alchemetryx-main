@@ -265,3 +265,123 @@ a:active,
 .animate-dialog-in {
   animation: dialog-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Home hero intro. CSS rather than GSAP so it plays from first paint: a GSAP intro can only
+   start after hydration, so visitors saw the finished hero, then a blank, then the replay.
+   Reduced motion gets none of this; phones get fades only (motion spec §5). */
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* The sweep pauses just past the hub (the drawing is centred, the lines merge at ~54%). */
+@keyframes hero-sweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  55% {
+    clip-path: inset(0 45% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-hub {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* The section starts as a 200px rounded frame in the middle of the screen and opens to full bleed. */
+@keyframes hero-expand {
+  from {
+    clip-path: inset(calc(50% - 100px) calc(50% - 100px) round 28px);
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+
+/* The mark inside the frame: grows in, holds, then lifts away as the frame opens. */
+@keyframes hero-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  35%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+/* Only the intro shows the logo layer; with no animation (phones, reduced motion) it stays hidden. */
+.hero-logo {
+  opacity: 0;
+}
+
+/* Copy and CTAs take their order from --i (set inline), so one rule staggers them. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line,
+  .hero-copy {
+    animation: hero-fade 0.6s ease-out calc(var(--i, 0) * 0.1s) both;
+  }
+}
+
+/* Desktop sequence: logo 0–0.9s, frame opens 0.6–1.5s, then drawing, headline, copy, CTAs. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-expand {
+    animation: hero-expand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  }
+
+  .hero-logo {
+    animation: hero-logo 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* The header would sit over the light page while the frame is small; it arrives as the frame opens. */
+  body:has(.hero-expand) header {
+    animation: hero-fade 0.6s ease-out 1.25s both;
+  }
+
+  .hero-converge-draw {
+    animation: hero-sweep 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.05s both;
+  }
+
+  .hero-converge-hub {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-hub 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.35s both;
+  }
+
+  .hero-converge-labels {
+    animation: hero-fade 0.3s ease-out 1.85s both;
+  }
+
+  .hero-line {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(1.15s + var(--i, 0) * 0.1s) both;
+  }
+
+  .hero-copy {
+    animation: hero-copy-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(1.4s + var(--i, 0) * 0.1s) both;
+  }
+}
