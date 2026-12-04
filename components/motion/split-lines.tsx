@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils";
 interface SplitLinesProps {
   lines: string[];
   className?: string;
+  duration?: number;
 }
 
-export function SplitLines({ lines, className }: SplitLinesProps) {
+export function SplitLines({ lines, className, duration = 1.2 }: SplitLinesProps) {
   const containerRef = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
@@ -26,7 +27,7 @@ export function SplitLines({ lines, className }: SplitLinesProps) {
             yPercent: 120,
             rotationX: -60,
             opacity: 0,
-            duration: 1.2,
+            duration,
             stagger: 0.1,
             ease: EASE.expo,
             transformOrigin: "0% 50% -50",
